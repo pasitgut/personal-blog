@@ -5,6 +5,8 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import Providers from "@/components/providers";
 
+import "highlight.js/styles/github-dark-dimmed.css";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

@@ -5,6 +5,7 @@ import { getPostBySlug, getPosts } from "@/lib/blog";
 import Tag from "@/components/ui/Tag";
 import Container from "@/components/common/Container";
 import { ArrowLeft, Clock } from "lucide-react";
+import rehypeHighlight from "rehype-highlight";
 
 export async function generateStaticParams() {
   const posts = getPosts();
@@ -20,6 +21,11 @@ export default async function BlogPost({
   const post = getPostBySlug(resolvedParams.slug);
   if (!post) return notFound();
 
+  const mdxOptions = {
+    mdxOptions: {
+      rehypePlugins: [rehypeHighlight],
+    },
+  };
   return (
     <Container>
       <Link
@@ -50,7 +56,7 @@ export default async function BlogPost({
         </header>
 
         <div className="prose prose-slate prose-lg dark:prose-invert max-w-none mx-auto">
-          <MDXRemote source={post.content} />
+          <MDXRemote source={post.content} options={mdxOptions} />
         </div>
       </article>
     </Container>
